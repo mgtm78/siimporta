@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SíImporta — Tu voto. Tus 10. Colombia.</title>
+  <meta name="description" content="Tu voto sí importa. Tus 10 personas sí importan. Colombia sí importa. Únete al movimiento ciudadano." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rojo: #C8102E;
+      --amarillo: #FCD116;
+      --azul: #003087;
+      --negro: #0A0A0A;
+      --blanco: #F7F4EF;
+      --gris: #E8E4DC;
+      --acento: #C8102E;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--negro);
+      color: var(--blanco);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,16,46,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0,48,135,0.2) 0%, transparent 60%),
+        var(--negro);
+      z-index: 0;
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      z-index: 1;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 14vw, 11rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    h1 .si {
+      color: var(--amarillo);
+      font-style: italic;
+    }
+
+    h1 .importa {
+      display: block;
+      color: var(--blanco);
+      -webkit-text-stroke: 1px rgba(247,244,239,0.3);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(247,244,239,0.7);
+      max-width: 560px;
+      margin: 0 auto 3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    .hero-cta {
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--amarillo);
+      color: var(--negro);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      padding: 1.1rem 3rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(252,209,22,0.35);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(247,244,239,0.35);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 2;
+      animation: fadeUp 1s ease 1.2s both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(247,244,239,0.35), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── COUNTER BAR ── */
+    #counter-bar {
+      background: var(--rojo);
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .counter-item {
+      text-align: center;
+    }
+
+    .counter-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--amarillo);
+      display: block;
+    }
+
+    .counter-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(247,244,239,0.8);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 7rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      max-width: 100%;
+      padding: 7rem 2rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .text-rojo { color: var(--rojo); }
+    .text-amarillo { color: var(--amarillo); }
+
+    /* ── ACTO 1: YO SÍ IMPORTO ── */
+    #acto1 {
+      border-top: 1px solid rgba(247,244,239,0.1);
+    }
+
+    .acto-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .acto-header { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .acto-desc {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(247,244,239,0.7);
+    }
+
+    .razon-form {
+      background: rgba(247,244,239,0.04);
+      border: 1px solid rgba(247,244,239,0.1);
+      padding: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .razon-form label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      margin-bottom: 0.8rem;
+    }
+
+    .razon-form textarea {
+      width: 100%;
+      background: rgba(247,244,239,0.06);
+      border: 1px solid rgba(247,244,239,0.15);
+      color: var(--blanco);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 300;
+      padding: 1rem;
+      resize: none;
+      height: 100px;
+      transition: border-color 0.2s;
+    }
+
+    .razon-form textarea:focus {
+      outline: none;
+      border-color: var(--amarillo);
+    }
+
+    .razon-form textarea::placeholder { color: rgba(247,244,239,0.3); }
+
+    .razon-form input[type="text"] {
+      width: 100%;
+      background: rgba(247,244,239,0.06);
+      border: 1px solid rgba(247,244,239,0.15);
+      color: var(--blanco);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 300;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.2rem;
+      transition: border-color 0.2s;
+    }
+
+    .razon-form input[type="text"]:focus {
+      outline: none;
+      border-color: var(--amarillo);
+    }
+
+    .razon-form input::placeholder { color: rgba(247,244,239,0.3); }
+
+    .char-count {
+      font-size: 0.75rem;
+      color: rgba(247,244,239,0.35);
+      text-align: right;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── MURO DE RAZONES ── */
+    #muro {
+      background: rgba(247,244,239,0.03);
+      border-top: 1px solid rgba(247,244,239,0.08);
+      border-bottom: 1px solid rgba(247,244,239,0.08);
+    }
+
+    .muro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+
+    .razon-card {
+      background: rgba(247,244,239,0.05);
+      border-left: 3px solid var(--rojo);
+      padding: 1.5rem;
+      transition: transform 0.2s, background 0.2s;
+      animation: fadeIn 0.5s ease both;
+    }
+
+    .razon-card:hover {
+      transform: translateY(-4px);
+      background: rgba(247,244,239,0.08);
+    }
+
+    .razon-card.nueva {
+      border-left-color: var(--amarillo);
+    }
+
+    .razon-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--blanco);
+      margin-bottom: 1rem;
+    }
+
+    .razon-autor {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(247,244,239,0.4);
+    }
+
+    /* ── ACTO 2: MIS 10 ── */
+    .tareas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .tarea-card {
+      border: 1px solid rgba(247,244,239,0.1);
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.3s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .tarea-card:hover {
+      border-color: var(--amarillo);
+      transform: translateY(-4px);
+    }
+
+    .tarea-card.completada {
+      border-color: var(--rojo);
+      background: rgba(200,16,46,0.06);
+    }
+
+    .tarea-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(247,244,239,0.06);
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      line-height: 1;
+    }
+
+    .tarea-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .tarea-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .tarea-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(247,244,239,0.6);
+      margin-bottom: 1.5rem;
+    }
+
+    .tarea-check {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(247,244,239,0.4);
+      transition: color 0.2s;
+    }
+
+    .tarea-card.completada .tarea-check {
+      color: var(--rojo);
+    }
+
+    .tarea-check-box {
+      width: 18px;
+      height: 18px;
+      border: 1px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    /* ── KIT ── */
+    .kit-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .kit-container { grid-template-columns: 1fr; }
+    }
+
+    .kit-card {
+      background: rgba(0,48,135,0.15);
+      border: 1px solid rgba(0,48,135,0.4);
+      padding: 2rem;
+    }
+
+    .kit-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      color: var(--amarillo);
+    }
+
+    .kit-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .kit-card ul li {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(247,244,239,0.75);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .kit-card ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--rojo);
+    }
+
+    /* ── ACTO 3: COLOMBIA ── */
+    #acto3 {
+      text-align: center;
+    }
+
+    .mapa-placeholder {
+      background: rgba(247,244,239,0.03);
+      border: 1px dashed rgba(247,244,239,0.15);
+      padding: 4rem 2rem;
+      margin: 3rem auto;
+      max-width: 600px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mapa-dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rojo);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .mapa-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: rgba(247,244,239,0.5);
+      position: relative;
+      z-index: 1;
+    }
+
+    .mapa-sub {
+      font-size: 0.85rem;
+      color: rgba(247,244,239,0.3);
+      margin-top: 0.5rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── COMPARTIR ── */
+    .share-section {
+      margin-top: 4rem;
+      padding-top: 4rem;
+      border-top: 1px solid rgba(247,244,239,0.08);
+      text-align: center;
+    }
+
+    .share-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      border: 1px solid rgba(247,244,239,0.2);
+      color: var(--blanco);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .btn-share:hover {
+      background: rgba(247,244,239,0.08);
+      border-color: var(--amarillo);
+      color: var(--amarillo);
+    }
+
+    .btn-share.whatsapp:hover { border-color: #25D366; color: #25D366; }
+    .btn-share.tiktok:hover { border-color: #ff0050; color: #ff0050; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(247,244,239,0.08);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo span { color: var(--amarillo); font-style: italic; }
+
+    .footer-text {
+      font-size: 0.8rem;
+      color: rgba(247,244,239,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(247,244,239,0.1), transparent);
+      margin: 0 2rem;
+    }
+
+    /* ── NÚMERO GRANDE DECORATIVO ── */
+    .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(6rem, 20vw, 16rem);
+      font-weight: 900;
+      color: rgba(247,244,239,0.03);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--amarillo);
+      color: var(--negro);
+      padding: 1rem 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      z-index: 1000;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+
+    .toast.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-container {
+      margin: 2rem 0;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: rgba(247,244,239,0.5);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: rgba(247,244,239,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--rojo), var(--amarillo));
+      width: 0%;
+      transition: width 1s ease;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.35; transform: scaleY(1); }
+      50% { opacity: 0.7; transform: scaleY(1.1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      section { padding: 4rem 1.5rem; }
+      .acto-header { grid-template-columns: 1fr; }
+      .tareas-grid { grid-template-columns: 1fr; }
+      #counter-bar { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Movimiento ciudadano · Colombia 2026</span>
+    <h1>
+      <span class="si">Sí</span>
+      <span class="importa">Importa</span>
+    </h1>
+    <p class="hero-sub">Tu voto sí importa. Tus 10 personas sí importan. Colombia sí importa. Únete y conviértete en tu propio jefe de campaña.</p>
+    <div class="hero-cta">
+      <a href="#acto1" class="btn-primary">Quiero hacer parte →</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Descubre cómo</span>
+  </div>
+</section>
+
+<!-- COUNTER BAR -->
+<div id="counter-bar">
+  <div class="counter-item">
+    <span class="counter-num" id="cnt-jefes">0</span>
+    <span class="counter-label">Jefes de campaña</span>
+  </div>
+  <div class="counter-item">
+    <span class="counter-num" id="cnt-votos">0</span>
+    <span class="counter-label">Votos comprometidos</span>
+  </div>
+  <div class="counter-item">
+    <span class="counter-num" id="cnt-municipios">0</span>
+    <span class="counter-label">Municipios activos</span>
+  </div>
+  <div class="counter-item">
+    <span class="counter-num" id="cnt-razones">0</span>
+    <span class="counter-label">Razones publicadas</span>
+  </div>
+</div>
+
+<!-- ACTO 1 -->
+<div id="acto1">
+  <section>
+    <div class="reveal">
+      <span class="tag">Acto 1 de 3</span>
+      <div class="acto-header">
+        <div>
+          <h2>Yo <span class="text-amarillo">sí</span> importo.</h2>
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Tu compromiso</span>
+              <span id="prog1-pct">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="prog1"></div></div>
+          </div>
+        </div>
+        <p class="acto-desc">Antes de pedir que otros actúen, tú declaras por qué esto te importa. Una sola frase. Tu voz real. Esa frase entra al muro colectivo donde miles de colombianos verán que no están solos en esta decisión.</p>
+      </div>
+
+      <div class="razon-form">
+        <label for="nombre-input">Tu nombre o ciudad</label>
+        <input type="text" id="nombre-input" placeholder="Ej: María, Bogotá" maxlength="40" />
+
+        <label for="razon-input">¿Por qué tu voto sí importa?</label>
+        <textarea id="razon-input" placeholder="Voto porque mis hijos merecen un país donde la belleza sea posible..." maxlength="140"></textarea>
+        <div class="char-count"><span id="char-num">0</span>/140</div>
+
+        <button class="btn-primary" onclick="publicarRazon()" style="width:100%;">Publicar mi razón →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MURO -->
+<div id="muro" class="section-full">
+  <section>
+    <div class="reveal">
+      <span class="tag">El muro de razones</span>
+      <h2>Lo que dice <span class="text-rojo">Colombia</span></h2>
+      <div class="muro-grid" id="muro-grid"></div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- ACTO 2 -->
+<section id="acto2">
+  <div class="reveal">
+    <span class="tag">Acto 2 de 3</span>
+    <div class="acto-header">
+      <div>
+        <h2>Mis <span class="text-amarillo">10</span> sí importan.</h2>
+        <div class="progress-container">
+          <div class="progress-label">
+            <span>Tareas completadas</span>
+            <span id="prog2-pct">0 / 4</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="prog2"></div></div>
+        </div>
+      </div>
+      <p class="acto-desc">Tú eres el jefe de campaña de tu círculo. Identifica tus 10 personas, aprende qué decirles según su perfil, y llévalas a votar el 21 de junio. Cada tarea que completes suma al contador nacional.</p>
+    </div>
+
+    <div class="tareas-grid">
+
+      <div class="tarea-card" id="tarea1" onclick="toggleTarea('tarea1', 1)">
+        <span class="tarea-num">01</span>
+        <span class="tarea-icon">🎯</span>
+        <div class="tarea-titulo">Identifica tus 10</div>
+        <p class="tarea-desc">Escribe en papel los nombres de 10 personas de tu círculo: familia, amigos, compañeros. Incluye al menos 3 que digan "para qué voto si da igual."</p>
+        <div class="tarea-check">
+          <div class="tarea-check-box" id="box1">✓</div>
+          <span>Marcar como hecha</span>
+        </div>
+      </div>
+
+      <div class="tarea-card" id="tarea2" onclick="toggleTarea('tarea2', 2)">
+        <span class="tarea-num">02</span>
+        <span class="tarea-icon">💬</span>
+        <div class="tarea-titulo">Aprende qué decir</div>
+        <p class="tarea-desc">Lee el kit de argumentos según el perfil de cada persona. Hay guiones para el abstencionista, el indeciso económico y el que tiene miedo al cambio.</p>
+        <div class="tarea-check">
+          <div class="tarea-check-box" id="box2">✓</div>
+          <span>Marcar como hecha</span>
+        </div>
+      </div>
+
+      <div class="tarea-card" id="tarea3" onclick="toggleTarea('tarea3', 3)">
+        <span class="tarea-num">03</span>
+        <span class="tarea-icon">📱</span>
+        <div class="tarea-titulo">Inicia la conversación</div>
+        <p class="tarea-desc">No convences en una sola charla. Empieza con una pregunta: "¿Qué tendría que pasar para que tú fueras a votar?" Escúchales. Después comparte tu razón.</p>
+        <div class="tarea-check">
+          <div class="tarea-check-box" id="box3">✓</div>
+          <span>Marcar como hecha</span>
+        </div>
+      </div>
+
+      <div class="tarea-card" id="tarea4" onclick="toggleTarea('tarea4', 4)">
+        <span class="tarea-num">04</span>
+        <span class="tarea-icon">🗳️</span>
+        <div class="tarea-titulo">Llévalos el 21 de junio</div>
+        <p class="tarea-desc">El voto comprometido que no va a la urna no existe. Coordina transporte, recuerda el puesto de votación, y el día del balotaje sal con ellos.</p>
+        <div class="tarea-check">
+          <div class="tarea-check-box" id="box4">✓</div>
+          <span>Marcar como hecha</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- KIT DE ARGUMENTOS -->
+    <div style="margin-top: 4rem;">
+      <span class="tag">Kit de argumentos</span>
+      <h2>¿Qué decir según <span class="text-rojo">cada perfil</span>?</h2>
+      <div class="kit-container">
+
+        <div class="kit-card">
+          <h3>Para el abstencionista</h3>
+          <ul>
+            <li>No votar también es una decisión — y alguien más la toma por ti.</li>
+            <li>En una segunda vuelta cerrada, 100 votos en un municipio pueden cambiar el resultado.</li>
+            <li>El problema no es que tu voto no importe. Es que crees que no importas tú.</li>
+            <li>Pregúntale: ¿cuál candidato te parece menos malo? Votar por el menos malo también es válido.</li>
+          </ul>
+        </div>
+
+        <div class="kit-card">
+          <h3>Para el indeciso económico</h3>
+          <ul>
+            <li>Pregúntale qué le preocupa: el dólar, el empleo, los precios. Escucha primero.</li>
+            <li>Compara los programas en un punto concreto que le afecte directamente.</li>
+            <li>Evita defender "al gobierno" — defiende propuestas específicas.</li>
+            <li>Cierra con: "¿Qué necesitarías ver para decidirte?"</li>
+          </ul>
+        </div>
+
+        <div class="kit-card">
+          <h3>Para el que tiene miedo al cambio</h3>
+          <ul>
+            <li>No lo convenzas de entusiasmarse — convéncelo de que el riesgo de no votar es mayor.</li>
+            <li>Habla de continuidad en lo que ya funciona, cambio en lo que no.</li>
+            <li>Usa ejemplos concretos de su vida cotidiana, no de política nacional.</li>
+            <li>Pregunta: "¿Qué es lo que más te gustaría que no cambiara?"</li>
+          </ul>
+        </div>
+
+        <div class="kit-card">
+          <h3>Para el que "ya decidió no votar"</h3>
+          <ul>
+            <li>No discutas la decisión — explora la razón detrás.</li>
+            <li>Si es desconfianza, valídala: "Entiendo, yo también he dudado."</li>
+            <li>Ofrécele acompañarlo — no que vote solo, sino que vaya contigo.</li>
+            <li>A veces la barrera no es la convicción sino la logística.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACTO 3 -->
+<section id="acto3">
+  <div class="reveal">
+    <span class="tag">Acto 3 de 3</span>
+    <h2>Colombia <span class="text-amarillo">sí</span> importa.</h2>
+    <p style="color:rgba(247,244,239,0.6); max-width:560px; margin: 1rem auto 0; line-height:1.8;">El 21 de junio este mapa se llena. Cada punto es un jefe de campaña que cumplió su misión. ¿Cuántos somos?</p>
+
+    <div class="mapa-placeholder">
+      <div class="mapa-dots" id="mapa-dots"></div>
+      <p class="mapa-text">El mapa se activa el 21 de junio</p>
+      <p class="mapa-sub">Registra tu municipio al completar tus tareas</p>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; margin-top:2rem;">
+      <div style="text-align:center;">
+        <div class="big-num" style="font-size:5rem; color:rgba(247,244,239,0.08);" id="final-jefes">0</div>
+        <div style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(247,244,239,0.4);">Jefes de campaña</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="big-num" style="font-size:5rem; color:rgba(247,244,239,0.08);" id="final-votos">0</div>
+        <div style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(247,244,239,0.4);">Votos comprometidos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARTIR -->
+  <div class="share-section reveal">
+    <span class="tag">Comparte la misión</span>
+    <h2>Haz que tu red <span class="text-rojo">sí importe</span></h2>
+    <p style="color:rgba(247,244,239,0.5); margin-top:0.5rem;">Cada persona que compartes puede convertirse en otro jefe de campaña.</p>
+    <div class="share-btns">
+      <button class="btn-share whatsapp" onclick="compartirWhatsApp()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </button>
+      <button class="btn-share tiktok" onclick="compartirTikTok()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.78a4.85 4.85 0 01-1-.09z"/></svg>
+        TikTok
+      </button>
+      <button class="btn-share" onclick="copiarLink()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        Copiar enlace
+      </button>
+      <button class="btn-share" onclick="compartirTelegram()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>Sí</span>Importa</div>
+  <p class="footer-text">Movimiento ciudadano independiente · Colombia 2026 · #SíImporta</p>
+  <p class="footer-text" style="margin-top:0.5rem;">Este sitio no es oficial de ninguna campaña. Es tuyo.</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── DATOS INICIALES (simulados — reemplazar con backend real) ──
+  let data = {
+    jefes: 1247,
+    votos: 12470,
+    municipios: 89,
+    razones: []
+  };
+
+  const razonesSeed = [
+    { texto: "Voto porque mis hijos merecen crecer en un país donde la belleza sea posible.", autor: "Carmen, Cali" },
+    { texto: "Porque aprendí que no votar también es una decisión, y prefiero que sea mía.", autor: "Andrés, Medellín" },
+    { texto: "Porque mi abuela caminó 4 horas para votar la primera vez que pudo. Yo no tengo excusa.", autor: "Valentina, Pasto" },
+    { texto: "Porque la segunda vuelta la gana quien moviliza, no quien convence.", autor: "Ricardo, Barranquilla" },
+    { texto: "Porque el 15% que dice 'ninguno' es el resultado de no hablarles a tiempo.", autor: "Juliana, Bogotá" },
+    { texto: "Porque este país me importa más que mi pereza el domingo.", autor: "Santiago, Bucaramanga" },
+  ];
+
+  data.razones = [...razonesSeed];
+
+  // ── CONTADORES ANIMADOS ──
+  function animateCount(el, target, duration = 1800, prefix = '') {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = prefix + Math.floor(start).toLocaleString('es-CO');
+    }, 16);
+  }
+
+  function initCounters() {
+    animateCount(document.getElementById('cnt-jefes'), data.jefes);
+    animateCount(document.getElementById('cnt-votos'), data.votos);
+    animateCount(document.getElementById('cnt-municipios'), data.municipios);
+    animateCount(document.getElementById('cnt-razones'), data.razones.length);
+    animateCount(document.getElementById('final-jefes'), data.jefes);
+    animateCount(document.getElementById('final-votos'), data.votos);
+  }
+
+  // ── MURO DE RAZONES ──
+  function renderMuro() {
+    const grid = document.getElementById('muro-grid');
+    grid.innerHTML = '';
+    data.razones.forEach((r, i) => {
+      const card = document.createElement('div');
+      card.className = 'razon-card' + (i === data.razones.length - 1 && i >= razonesSeed.length ? ' nueva' : '');
+      card.style.animationDelay = (i * 0.07) + 's';
+      card.innerHTML = `
+        <p class="razon-text">"${r.texto}"</p>
+        <span class="razon-autor">— ${r.autor}</span>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // ── PUBLICAR RAZÓN ──
+  function publicarRazon() {
+    const texto = document.getElementById('razon-input').value.trim();
+    const nombre = document.getElementById('nombre-input').value.trim() || 'Anónimo, Colombia';
+    if (texto.length < 10) { showToast('Escribe al menos 10 caracteres ✏️'); return; }
+
+    data.razones.push({ texto, autor: nombre });
+    data.jefes++;
+    data.votos += 10;
+
+    document.getElementById('razon-input').value = '';
+    document.getElementById('nombre-input').value = '';
+    document.getElementById('char-num').textContent = '0';
+
+    renderMuro();
+    animateCount(document.getElementById('cnt-jefes'), data.jefes);
+    animateCount(document.getElementById('cnt-votos'), data.votos);
+    animateCount(document.getElementById('cnt-razones'), data.razones.length);
+
+    updateProg1(100);
+    showToast('¡Tu razón ya está en el muro! 🇨🇴');
+
+    document.getElementById('muro').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── CHAR COUNT ──
+  document.getElementById('razon-input').addEventListener('input', function() {
+    document.getElementById('char-num').textContent = this.value.length;
+  });
+
+  // ── TAREAS ──
+  let tareasCompletadas = 0;
+
+  function toggleTarea(id, num) {
+    const card = document.getElementById(id);
+    const wasCompleted = card.classList.contains('completada');
+    card.classList.toggle('completada');
+    tareasCompletadas += wasCompleted ? -1 : 1;
+    if (tareasCompletadas < 0) tareasCompletadas = 0;
+    updateProg2();
+    if (!wasCompleted) showToast('¡Tarea ' + num + ' completada! 🎯');
+  }
+
+  function updateProg2() {
+    const pct = (tareasCompletadas / 4) * 100;
+    document.getElementById('prog2').style.width = pct + '%';
+    document.getElementById('prog2-pct').textContent = tareasCompletadas + ' / 4';
+  }
+
+  function updateProg1(pct) {
+    document.getElementById('prog1').style.width = pct + '%';
+    document.getElementById('prog1-pct').textContent = pct + '%';
+  }
+
+  // ── MAPA DOTS ──
+  function initMapaDots() {
+    const container = document.getElementById('mapa-dots');
+    for (let i = 0; i < 20; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      dot.style.left = (10 + Math.random() * 80) + '%';
+      dot.style.top = (10 + Math.random() * 80) + '%';
+      dot.style.animationDelay = (Math.random() * 2) + 's';
+      dot.style.background = Math.random() > 0.5 ? 'var(--rojo)' : 'var(--amarillo)';
+      dot.style.opacity = '0.3';
+      container.appendChild(dot);
+    }
+  }
+
+  // ── COMPARTIR ──
+  const URL_SITIO = window.location.href;
+  const MENSAJE = '🇨🇴 Tu voto sí importa. Únete al movimiento ciudadano #SíImporta y conviértete en jefe de campaña de tu círculo. ';
+
+  function compartirWhatsApp() {
+    window.open('https://wa.me/?text=' + encodeURIComponent(MENSAJE + URL_SITIO), '_blank');
+  }
+
+  function compartirTelegram() {
+    window.open('https://t.me/share/url?url=' + encodeURIComponent(URL_SITIO) + '&text=' + encodeURIComponent(MENSAJE), '_blank');
+  }
+
+  function compartirTikTok() {
+    copiarLink();
+    showToast('Enlace copiado. ¡Pégalo en tu TikTok! 🎵');
+  }
+
+  function copiarLink() {
+    navigator.clipboard.writeText(URL_SITIO).then(() => showToast('Enlace copiado ✓'));
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('visible');
+    setTimeout(() => t.classList.remove('visible'), 3000);
+  }
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── COUNTER BAR TRIGGER ──
+  const counterBar = document.getElementById('counter-bar');
+  let counted = false;
+  const counterObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      initCounters();
+    }
+  });
+  counterObs.observe(counterBar);
+
+  // ── INIT ──
+  renderMuro();
+  initMapaDots();
+</script>
+</body>
+</html>
